@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Novicompu | Propuesta académica</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f5f7fb;
+            color: #14263e;
+            font: 16px Arial, sans-serif
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        button,
+        input {
+            font: inherit
+        }
+
+        button,
+        a.cta {
+            cursor: pointer
+        }
+
+        header {
+            background: #0646bb;
+            color: white
+        }
+
+        .wrap {
+            max-width: 1320px;
+            margin: auto;
+            width: calc(100% - 64px)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 24px
+        }
+
+        .top {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            min-height: 80px
+        }
+
+        .logo {
+            width: 185px;
+            height: auto
+        }
+
+        .search {
+            flex: 1;
+            display: flex;
+            gap: 8px
+        }
+
+        .search input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 0;
+            border-radius: 8px
+        }
+
+        .search button {
+            border: 0;
+            background: #b7e64b;
+            border-radius: 8px;
+            color: #102b45;
+            font-weight: 700;
+            padding: 0 20px
+        }
+
+        .toplinks {
+            display: flex;
+            gap: 22px;
+            font-weight: bold
+        }
+
+        .nav {
+            background: white;
+            border-bottom: 1px solid #e1e7ef
+        }
+
+        .nav .wrap {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            min-height: 52px;
+            flex-wrap: wrap
+        }
+
+        .nav a {
+            font-weight: 600;
+            color: #183b69
+        }
+
+        .section {
+            padding: 32px 0
+        }
+
+        .kicker {
+            font-weight: bold;
+            color: #0751be;
+            font-size: 13px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase
+        }
+
+        h1 {
+            font-size: 48px;
+            line-height: 1.04;
+            margin: 14px 0
+        }
+
+        h2 {
+            font-size: 29px;
+            margin: 0 0 8px
+        }
+
+        h3 {
+            font-size: 18px;
+            margin: 0 0 10px
+        }
+
+        p {
+            line-height: 1.5;
+            margin: 0 0 16px
+        }
+
+        .muted {
+            color: #526278
+        }
+
+        .hero {
+            grid-column: span 12;
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 24px;
+            align-items: center;
+            background: #fff;
+            border: 1px solid #e1e7ef;
+            border-radius: 20px;
+            overflow: hidden;
+            min-height: 340px
+        }
+
+        .hero-copy {
+            grid-column: span 5;
+            padding: 36px 0 36px 38px
+        }
+
+        .hero-image {
+            grid-column: span 7;
+            background: #f8e8ef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            min-height: 340px;
+            gap: 12px;
+            padding: 20px
+        }
+
+        .hero-image img {
+            width: 46%;
+            height: 270px;
+            object-fit: cover;
+            border-radius: 12px
+        }
+
+        .cta {
+            display: inline-block;
+            background: #0646bb;
+            color: white;
+            font-weight: 700;
+            padding: 14px 22px;
+            border-radius: 8px;
+            border: 0;
+            text-align: center
+        }
+
+        .hero .cta {
+            background: #0646bb
+        }
+
+        .quick {
+            grid-column: span 4;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            border: 1px solid #e1e7ef;
+            border-radius: 12px;
+            background: white;
+            padding: 18px 20px
+        }
+
+        .quick b {
+            display: block;
+            margin-bottom: 5px
+        }
+
+        .quick span {
+            color: #526278;
+            font-size: 14px
+        }
+
+        .ico {
+            display: grid;
+            place-items: center;
+            flex: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: #e8f0ff;
+            color: #0646bb;
+            font-size: 23px;
+            font-weight: 700
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 18px
+        }
+
+        .heading p {
+            margin: 0
+        }
+
+        .card {
+            grid-column: span 3;
+            background: white;
+            border: 1px solid #dce4ef;
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0
+        }
+
+        .card img {
+            height: 175px;
+            width: 100%;
+            object-fit: contain
+        }
+
+        .card h3 {
+            font-size: 17px;
+            margin: 0;
+            line-height: 1.3
+        }
+
+        .card .desc {
+            font-size: 14px;
+            line-height: 1.35;
+            color: #526278;
+            margin: 0;
+            min-height: 38px
+        }
+
+        .card .price {
+            font-size: 23px;
+            font-weight: 700;
+            color: #14263e;
+            margin-top: auto
+        }
+
+        .card .cta {
+            font-size: 14px;
+            padding: 12px
+        }
+
+        .tag {
+            align-self: flex-start;
+            color: #0751be;
+            background: #e8f0ff;
+            padding: 5px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            min-height: 23px
+        }
+
+        .promo {
+            grid-column: span 3;
+            background: #e7f0ff;
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column
+        }
+
+        .promo img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            background: #d8e5f7;
+            object-position: center
+        }
+
+        .promo .copy {
+            padding: 18px;
+            display: flex;
+            flex: 1;
+            flex-direction: column
+        }
+
+        .promo .cta {
+            margin-top: auto
+        }
+
+        .category {
+            grid-column: span 6;
+            position: relative;
+            background: #fff;
+            border: 1px solid #dce4ef;
+            border-radius: 14px;
+            overflow: hidden
+        }
+
+        .category img {
+            height: 300px;
+            width: 100%;
+            object-fit: contain;
+            background: #e9e5de
+        }
+
+        .category .copy {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .category p {
+            margin: 0;
+            color: #526278
+        }
+
+        .benefit {
+            grid-column: span 3;
+            padding: 20px;
+            background: white;
+            border: 1px solid #dce4ef;
+            border-radius: 14px
+        }
+
+        .benefit h3 {
+            margin-top: 16px
+        }
+
+        .benefit p {
+            font-size: 14px;
+            margin: 0;
+            color: #526278
+        }
+
+        .newsletter {
+            background: #e8f0ff;
+            border-radius: 16px;
+            padding: 28px;
+            align-items: center
+        }
+
+        .newsletter .intro {
+            grid-column: span 7
+        }
+
+        .newsletter .form {
+            grid-column: span 5
+        }
+
+        .newsletter input[type=email] {
+            width: 100%;
+            border: 1px solid #aabbd5;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px
+        }
+
+        .newsletter label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 12px;
+            line-height: 1.4
+        }
+
+        .newsletter p {
+            margin: 0
+        }
+
+        footer {
+            background: #102b45;
+            color: #fff;
+            padding: 36px 0 20px
+        }
+
+        footer .col {
+            grid-column: span 3
+        }
+
+        footer p,
+        footer a {
+            color: #d5e1ef;
+            font-size: 14px;
+            line-height: 1.7
+        }
+
+        footer a {
+            display: block;
+            margin: 7px 0
+        }
+
+        footer .bottom {
+            border-top: 1px solid #48617b;
+            margin-top: 24px;
+            padding-top: 16px;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px
+        }
+
+        .note {
+            font-size: 12px;
+            color: #526278
+        }
+
+        .outline {
+            color: #0646bb;
+            background: white;
+            border: 1px solid #0646bb
+        }
+
+        .brands {
+            display: flex;
+            justify-content: space-around;
+            gap: 16px;
+            color: #526278;
+            font-weight: bold;
+            padding: 22px;
+            background: white;
+            border: 1px solid #e1e7ef;
+            border-radius: 12px;
+            flex-wrap: wrap
+        }
+
+        .benefits-bg {
+            background: #edf2f8
+        }
+
+        .skip {
+            position: absolute;
+            left: -9999px
+        }
+
+        .skip:focus {
+            left: 12px;
+            top: 12px;
+            background: white;
+            color: #0646bb;
+            padding: 10px;
+            z-index: 5
+        }
+
+        :focus-visible {
+            outline: 3px solid #1363d4;
+            outline-offset: 3px
+        }
+
+        @media(max-width:760px) {
+            .wrap {
+                width: calc(100% - 32px)
+            }
+
+            .grid,
+            .hero {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 16px
+            }
+
+            .top {
+                flex-wrap: wrap;
+                gap: 12px;
+                padding: 15px 0
+            }
+
+            .toplinks {
+                font-size: 13px
+            }
+
+            .search {
+                order: 3;
+                flex-basis: 100%
+            }
+
+            .nav .wrap {
+                gap: 12px;
+                font-size: 13px;
+                padding: 10px 0
+            }
+
+            .hero,
+            .hero-copy,
+            .hero-image,
+            .newsletter .intro,
+            .newsletter .form {
+                grid-column: span 4
+            }
+
+            .hero-copy {
+                padding: 25px
+            }
+
+            .hero-image {
+                min-height: 0;
+                padding: 12px
+            }
+
+            .hero-image img {
+                height: 160px
+            }
+
+            .quick {
+                grid-column: span 4
+            }
+
+            .card,
+            .benefit,
+            footer .col {
+                grid-column: span 2
+            }
+
+            .promo,
+            .category {
+                grid-column: span 4
+            }
+
+            .section {
+                padding: 24px 0
+            }
+
+            h1 {
+                font-size: 34px
+            }
+
+            h2 {
+                font-size: 24px
+            }
+
+            .card {
+                padding: 10px
+            }
+
+            .card img {
+                height: 110px
+            }
+
+            .card h3 {
+                font-size: 15px
+            }
+
+            .card .desc {
+                font-size: 12px
+            }
+
+            .card .price {
+                font-size: 19px
+            }
+
+            .card .cta {
+                font-size: 12px;
+                padding: 10px 6px
+            }
+
+            .category img {
+                height: 190px
+            }
+
+            .heading {
+                align-items: start;
+                gap: 12px
+            }
+
+            .heading p {
+                font-size: 13px
+            }
+
+            .newsletter {
+                padding: 20px
+            }
+
+            footer .bottom {
+                flex-direction: column
+            }
+        }
+    </style>
+</head>
+
+<body><a class="skip" href="#main">Ir al contenido</a>
+    <header>
+        <div class="wrap top"><a href="#main"><img class="logo" src="assets/logo.jpg" alt="Novicompu"></a>
+            <form class="search" onsubmit="return false"><input aria-label="Buscar productos"
+                    placeholder="¿Qué estás buscando?"><button>Buscar</button></form>
+            <div class="toplinks"><a href="#beneficios">Tiendas</a><a href="#beneficios">Mi cuenta</a><a
+                    href="#productos">Carrito</a></div>
+        </div>
+    </header>
+    <nav class="nav">
+        <div class="wrap"><a href="#productos">Laptops</a><a href="#celulares">Celulares</a><a
+                href="#hogar">Electrodomésticos</a><a href="#categorias">Muebles y fitness</a><a
+                href="#beneficios">Servicios</a></div>
+    </nav>
+    <main id="main">
+        <section class="section" id="inicio">
+            <div class="wrap grid">
+                <div class="hero">
+                    <div class="hero-copy">
+                        <div class="kicker">Novedad · ENV Neo Pro Max</div>
+                        <h1>Tecnología que te acompaña</h1>
+                        <p>Descubre Bundle Edition con audífonos, mica y estuche incluidos.</p><a class="cta"
+                            href="#celulares">Explorar smartphones</a>
+                    </div>
+                    <div class="hero-image"><img src="assets/campaign.jpg"
+                            alt="Personas mostrando un celular y audífonos"><img src="assets/hero-phone.jpg"
+                            alt="Celular ENV color borgoña"></div>
+                </div>
+                <div class="quick">
+                    <div class="ico">✓</div>
+                    <div><b>Compra con garantía</b><span>Respaldo para tus productos.</span></div>
+                </div>
+                <div class="quick">
+                    <div class="ico">↗</div>
+                    <div><b>Envíos a todo el país</b><span>Consulta nuestra cobertura.</span></div>
+                </div>
+                <div class="quick">
+                    <div class="ico">$</div>
+                    <div><b>Opciones de pago</b><span>Consulta las alternativas disponibles.</span></div>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="hogar">
+            <div class="wrap">
+                <div class="heading">
+                    <div>
+                        <h2>Confort para tu hogar</h2>
+                        <p class="muted">Equipos para disfrutar cada día.</p>
+                    </div>
+                </div>
+                <div class="grid">
+                    <article class="promo"><img src="assets/bear.jpg"
+                            alt="Oso polar debajo de un aire acondicionado, metáfora del frío">
+                        <div class="copy">
+                            <h3>Un ambiente más fresco</h3>
+                            <p class="muted">Encuentra equipos de climatización.</p><a class="cta" href="#hogar">Ver
+                                opciones</a>
+                        </div>
+                    </article>
+                    <article class="card"><span class="tag">Catálogo</span><img src="assets/air.jpg"
+                            alt="Aire portátil ENV AirGo">
+                        <h3>Aire portátil ENV AirGo</h3>
+                        <p class="desc">12.000 BTU · Blanco · Con ruedas</p>
+                        <div class="price">$275,00</div><a class="cta" href="#beneficios">Agregar al carrito</a>
+                    </article>
+                    <article class="card"><span class="tag">Catálogo</span><img src="assets/wash15.jpg"
+                            alt="Lavadora ENV TECH">
+                        <h3>Lavadora ENV TECH</h3>
+                        <p class="desc">15 kg · Doble tina · Semiautomática</p>
+                        <div class="price">$208,00</div><a class="cta" href="#beneficios">Agregar al carrito</a>
+                    </article>
+                    <article class="card"><span class="tag">Catálogo</span><img src="assets/wash8.jpg"
+                            alt="Lavadora ENV TECH">
+                        <h3>Lavadora ENV TECH</h3>
+                        <p class="desc">8 kg · Doble tina · Semiautomática</p>
+                        <div class="price">$133,00</div><a class="cta" href="#beneficios">Agregar al carrito</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="productos">
+            <div class="wrap">
+                <div class="heading">
+                    <div>
+                        <h2>Laptops destacadas</h2>
+                        <p class="muted">Compara las características principales.</p>
+                    </div><span class="kicker">Selección de equipos</span>
+                </div>
+                <div class="grid">
+                    <article class="card"><span class="tag">Open box</span><img src="assets/dell.jpg"
+                            alt="Laptop Dell Core Ultra 9">
+                        <h3>Laptop Dell Core Ultra 9</h3>
+                        <p class="desc">16″ WUXGA táctil · 32 GB RAM · 1 TB SSD</p>
+                        <div class="price">$1.431,00</div><a class="cta" href="#beneficios">Agregar al carrito</a>
+                    </article>
+                    <article class="card"><span class="tag">Open box</span><img src="assets/lenovo.jpg"
+                            alt="Laptop Lenovo Core Ultra 7">
+                        <h3>Laptop Lenovo Core Ultra 7</h3>
+                        <p class="desc">14″ WUXGA · 32 GB RAM · 1 TB SSD</p>
+                        <div class="price">$1.460,00</div><a class="cta" href="#beneficios">Agregar al carrito</a>
+                    </article>
+                    <article class="card"><span class="tag">Online · Open box</span><img src="assets/asus1.jpg"
+                            alt="Laptop ASUS Gaming">
+                        <h3>Laptop ASUS Gaming</h3>
+                        <p class="desc">Core i9 · RTX 4050 · 16 GB RAM</p>
+                        <div class="price">$1.653,00</div><a class="cta" href="#beneficios">Agregar al carrito</a>
+                    </article>
+                    <article class="card"><span class="tag">Online · Open box</span><img src="assets/asus2.jpg"
+                            alt="Laptop ASUS Gaming">
+                        <h3>Laptop ASUS Gaming</h3>
+                        <p class="desc">Ryzen 9 · RTX 4060 · 16 GB RAM</p>
+                        <div class="price">$1.813,00</div><a class="cta" href="#beneficios">Agregar al carrito</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="celulares">
+            <div class="wrap">
+                <div class="heading">
+                    <div>
+                        <h2>Encuentra tu próximo smartphone</h2>
+                        <p class="muted">Modelos ENV para diferentes necesidades.</p>
+                    </div>
+                </div>
+                <div class="grid">
+                    <article class="promo"><img src="assets/campaign.jpg" alt="Personas usando dispositivos ENV">
+                        <div class="copy">
+                            <h3>Bundle Edition</h3>
+                            <p class="muted">Celular y accesorios en un solo conjunto.</p><a class="cta"
+                                href="#inicio">Ver campaña</a>
+                        </div>
+                    </article>
+                    <article class="card"><span class="tag">Catálogo</span><img src="assets/note20.jpg"
+                            alt="ENV Note 20">
+                        <h3>ENV Note 20</h3>
+                        <p class="desc">12 GB RAM · 256 GB · 50 MP</p>
+                        <div class="price">$196,10</div><a class="cta" href="#beneficios">Agregar al carrito</a>
+                    </article>
+                    <article class="card"><span class="tag">Catálogo</span><img src="assets/neo.jpg"
+                            alt="ENV Neo Pro Max">
+                        <h3>ENV Neo Pro Max</h3>
+                        <p class="desc">4 GB RAM · 128 GB · 48 MP</p>
+                        <div class="price">$144,16</div><a class="cta" href="#beneficios">Agregar al carrito</a>
+                    </article>
+                    <article class="card"><span class="tag">Catálogo</span><img src="assets/a20.jpg" alt="ENV A20">
+                        <h3>ENV A20</h3>
+                        <p class="desc">8 GB RAM · 256 GB · 50 MP</p>
+                        <div class="price">$185,50</div><a class="cta" href="#beneficios">Agregar al carrito</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="categorias">
+            <div class="wrap">
+                <div class="heading">
+                    <div>
+                        <h2>Explora por categoría</h2>
+                        <p class="muted">Una imagen representativa para cada tipo de producto.</p>
+                    </div>
+                </div>
+                <div class="grid">
+                    <article class="category"><img src="assets/furniture.jpg" alt="Silla de oficina">
+                        <div class="copy">
+                            <div>
+                                <h3>Muebles</h3>
+                                <p>Confort para tu espacio.</p>
+                            </div><a class="cta outline" href="#beneficios">Explorar</a>
+                        </div>
+                    </article>
+                    <article class="category"><img src="assets/fitness.jpg"
+                            alt="Persona usando una bicicleta estática en casa">
+                        <div class="copy">
+                            <div>
+                                <h3>Fitness</h3>
+                                <p>Entrena a tu ritmo.</p>
+                            </div><a class="cta outline" href="#beneficios">Explorar</a>
+                        </div>
+                    </article>
+                </div>
+                <h2 style="margin-top:30px;margin-bottom:16px;font-size:22px">Marcas destacadas</h2>
+                <div class="brands">
+                    <span>EPSON</span><span>ENV</span><span>ADATA</span><span>CHUWI</span><span>Blackview</span><span>ASUS</span>
+                </div>
+            </div>
+        </section>
+        <section class="section benefits-bg" id="beneficios">
+            <div class="wrap">
+                <div class="heading">
+                    <div>
+                        <h2>Compra con confianza</h2>
+                        <p class="muted">Conoce los servicios que acompañan tu compra.</p>
+                    </div>
+                </div>
+                <div class="grid">
+                    <article class="benefit">
+                        <div class="ico"><svg width="25" height="25" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.7">
+                                <path d="M2 5h13v12H2zM15 9h4l3 4v4h-7" />
+                                <circle cx="6" cy="18" r="2" />
+                                <circle cx="18" cy="18" r="2" />
+                            </svg></div>
+                        <h3>Envíos nacionales</h3>
+                        <p>Recibe tu pedido en casa. Consulta la cobertura.</p>
+                    </article>
+                    <article class="benefit">
+                        <div class="ico"><svg width="25" height="25" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.7">
+                                <path d="M12 2l8 4v6c0 5-8 10-8 10S4 17 4 12V6zM8 12l3 3 5-6" />
+                            </svg></div>
+                        <h3>Garantía directa</h3>
+                        <p>Respaldo contra defectos de fabricación.</p>
+                    </article>
+                    <article class="benefit">
+                        <div class="ico"><svg width="25" height="25" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.7">
+                                <path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7 15l-4-3 4-3" />
+                            </svg></div>
+                        <h3>Devolución fácil</h3>
+                        <p>Consulta las condiciones y el plazo de devolución.</p>
+                    </article>
+                    <article class="benefit">
+                        <div class="ico"><svg width="25" height="25" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.7">
+                                <path d="M3 14v-3a9 9 0 0118 0v6c0 3-3 4-6 4h-3M3 12h3v6H3zM18 12h3v6h-3z" />
+                            </svg></div>
+                        <h3>Soporte técnico</h3>
+                        <p>Asistencia para resolver dudas sobre tus productos.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="suscripcion">
+            <div class="wrap grid newsletter">
+                <div class="intro">
+                    <div class="kicker">Novedades y promociones</div>
+                    <h2>Recibe nuestras ofertas</h2>
+                    <p class="muted">Entérate de lanzamientos y novedades por correo.</p>
+                </div>
+                <form class="form" onsubmit="return false"><input type="email" aria-label="Correo electrónico"
+                        placeholder="Tu correo electrónico"><label><input type="checkbox"> Acepto recibir comunicaciones
+                        comerciales. Prototipo sin envío de datos.</label><button class="cta">Suscribirme</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <div class="grid">
+                <div class="col">
+                    <h3>NOVICOMPU</h3>
+                    <p>Tecnología para tu día a día.</p>
+                </div>
+                <div class="col">
+                    <h3>Productos y servicios</h3><a href="#productos">Catálogo</a><a href="#beneficios">Tiendas y
+                        soporte</a>
+                </div>
+                <div class="col">
+                    <h3>Compras y pagos</h3><a href="#beneficios">Mi cuenta</a><a href="#beneficios">Mis pedidos</a>
+                </div>
+                <div class="col">
+                    <h3>Políticas</h3>
+                    <p>Protección de datos · Cookies · Accesibilidad · Aviso legal</p>
+                </div>
+            </div>
+            <div class="bottom"><span>© 2026 Novicompu · Identidad de referencia</span><span>Prototipo académico, no
+                    oficial · Sin transacciones reales</span></div>
+        </div>
+    </footer>
+</body>
+
+</html>
